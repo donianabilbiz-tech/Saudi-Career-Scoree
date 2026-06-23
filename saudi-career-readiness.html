@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saudi Career Readiness Score | Coursinity</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white:    #ffffff;
+  --bg:       #fafafa;
+  --navy:     #1a1a2e;
+  --purple:   #8B5CF6;
+  --purple-lt:#ede9fe;
+  --purple-md:#ddd6fe;
+  --dim:      #6b7280;
+  --dimmer:   #9ca3af;
+  --line:     #f0f0f5;
+  --line2:    #e5e7eb;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--white);
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── GEOMETRIC LINES (image 3 style) ── */
+.geo {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.geo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ── PROGRESS ── */
+#progressBar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 400;
+  height: 2px; background: transparent; display: none;
+}
+#progressFill {
+  height: 100%; width: 0%;
+  background: var(--purple);
+  transition: width 0.5s ease;
+}
+#progressBar.on { display: block; }
+
+/* ── HEADER ── */
+.hdr {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 40px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.logo {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 800; font-size: 18px;
+  letter-spacing: 0.5px; color: var(--navy);
+  text-transform: uppercase;
+}
+.logo-o { color: var(--purple); }
+.hdr-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--purple-lt);
+  border-radius: 100px; padding: 6px 16px;
+  font-size: 12px; color: var(--purple); font-weight: 500;
+}
+.hdr-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--purple); animation: blink 2.5s ease infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ── SCREENS ── */
+.screen { display: none; position: relative; z-index: 1; min-height: 100vh; }
+.screen.on { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* ════════════════════════
+   SCREEN 1 — LANDING
+════════════════════════ */
+#s1 { padding: 110px 24px 80px; text-align: center; }
+
+.l-inner { max-width: 600px; width: 100%; margin: 0 auto; }
+
+.l-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--purple-lt); border-radius: 100px;
+  padding: 7px 18px; margin-bottom: 44px;
+  font-size: 13px; color: var(--purple); font-weight: 500;
+}
+
+.l-h1 {
+  font-size: clamp(28px, 5.5vw, 54px);
+  font-weight: 800; line-height: 1.2;
+  letter-spacing: -0.5px; color: var(--navy);
+  margin-bottom: 20px;
+}
+.l-h1 .pur { color: var(--purple); }
+
+.l-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--dim); line-height: 1.9; font-weight: 400;
+  max-width: 460px; margin: 0 auto 48px;
+}
+
+.l-pills {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; margin-bottom: 52px;
+}
+.l-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 100px; padding: 8px 20px;
+  font-size: 13px; color: var(--navy); font-weight: 500;
+}
+.l-pill-ck { color: var(--purple); font-size: 12px; font-weight: 700; }
+
+.l-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--purple); color: #fff;
+  font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 17px;
+  padding: 16px 44px; border-radius: 100px; border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 8px 28px rgba(139,92,246,0.28);
+}
+.l-cta:hover { opacity: 0.88; transform: translateY(-2px); }
+
+.l-trust {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 28px; margin-top: 52px;
+}
+.l-trust-i { font-size: 13px; color: var(--dimmer); display: flex; align-items: center; gap: 6px; }
+
+/* ════════════════════════
+   SCREEN 2 — QUESTIONS
+════════════════════════ */
+#s2 { padding: 100px 24px 60px; }
+
+.qwrap { width: 100%; max-width: 540px; margin: 0 auto; }
+
+/* step dots */
+.qdots { display: flex; gap: 5px; justify-content: center; margin-bottom: 52px; }
+.qdot { width: 5px; height: 5px; border-radius: 5px; background: var(--line2); transition: all 0.3s ease; }
+.qdot.cur { width: 24px; background: var(--purple); }
+.qdot.done { background: var(--purple-md); }
+
+.qslide { display: none; }
+.qslide.on { display: block; animation: up 0.3s ease; }
+@keyframes up { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.qmeta {
+  font-size: 12px; color: var(--dimmer); font-weight: 400;
+  letter-spacing: 0.5px; margin-bottom: 12px;
+}
+.qtitle {
+  font-size: clamp(18px, 3vw, 26px); font-weight: 700;
+  line-height: 1.4; color: var(--navy); margin-bottom: 28px;
+}
+
+/* Option grid — like the pill cards in image 1 and 3 */
+.opts { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+.opts.c1 { grid-template-columns: 1fr; }
+.opts.c3 { grid-template-columns: repeat(3,1fr); }
+
+.opt {
+  background: var(--white);
+  border: 1.5px solid var(--line2);
+  border-radius: 14px; padding: 14px 16px;
+  font-size: 14px; font-weight: 500; color: var(--navy);
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer; text-align: center;
+  transition: all 0.18s ease; position: relative;
+}
+.opt:hover {
+  border-color: var(--purple);
+  background: var(--purple-lt);
+  color: var(--purple);
+}
+.opt.sel {
+  border-color: var(--purple);
+  background: var(--purple-lt);
+  color: var(--purple);
+  font-weight: 700;
+}
+.opt.sel::after {
+  content: '✓';
+  position: absolute; top: 6px; left: 8px;
+  font-size: 10px; color: var(--purple);
+}
+
+/* sliders */
+.sliders { display: flex; flex-direction: column; gap: 22px; }
+.slrow { display: flex; flex-direction: column; gap: 9px; }
+.sllabel { display: flex; justify-content: space-between; font-size: 14px; color: var(--navy); font-weight: 500; }
+.slval { color: var(--purple); font-weight: 700; }
+input[type=range] {
+  -webkit-appearance: none; width: 100%; height: 2px;
+  background: var(--line2); outline: none; border-radius: 2px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--purple); cursor: pointer;
+  box-shadow: 0 0 0 4px var(--purple-lt);
+}
+
+.qnav { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
+.btn-bk {
+  background: transparent; border: 1.5px solid var(--line2);
+  color: var(--dim); font-size: 14px; font-weight: 500;
+  padding: 10px 22px; border-radius: 100px; cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: border-color 0.18s, color 0.18s;
+}
+.btn-bk:hover { border-color: var(--purple); color: var(--purple); }
+.btn-nx {
+  background: var(--purple); color: #fff; font-weight: 700;
+  font-size: 14px; padding: 11px 30px; border-radius: 100px;
+  border: none; cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: opacity 0.18s;
+  box-shadow: 0 4px 16px rgba(139,92,246,0.25);
+}
+.btn-nx:disabled { opacity: 0.3; cursor: not-allowed; box-shadow: none; }
+.btn-nx:not(:disabled):hover { opacity: 0.85; }
+
+/* ════════════════════════
+   SCREEN 3 — CALCULATING
+════════════════════════ */
+#s3 { text-align: center; }
+.calcwrap { max-width: 360px; padding: 0 24px; }
+.calcring {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--line2); border-top-color: var(--purple);
+  animation: spin 0.85s linear infinite; margin: 0 auto 32px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.calch { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.calcp { font-size: 14px; color: var(--dim); margin-bottom: 36px; line-height: 1.8; }
+.calclist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.cstep {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 13px; color: var(--dimmer); font-weight: 400;
+  transition: color 0.4s;
+}
+.cstep.ok { color: var(--purple); font-weight: 500; }
+.cdot { width: 6px; height: 6px; border-radius: 50%; background: var(--line2); transition: background 0.4s; flex-shrink: 0; }
+.cstep.ok .cdot { background: var(--purple); }
+
+/* ════════════════════════
+   SCREEN 4 — RESULTS
+════════════════════════ */
+#s4 { padding: 100px 24px 60px; }
+.reswrap { width: 100%; max-width: 660px; margin: 0 auto; }
+
+/* Score card */
+.scorehero {
+  background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 24px; padding: 44px 32px 36px;
+  display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 16px; text-align: center; position: relative; overflow: hidden;
+}
+.scorehero::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.seyebrow {
+  font-size: 11px; color: var(--dimmer); font-weight: 400;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 28px;
+}
+
+.sring-wrap { position: relative; width: 168px; height: 168px; margin-bottom: 20px; }
+.sring-wrap svg { transform: rotate(-90deg); }
+.rtrack { stroke: var(--line2); }
+.rfill {
+  stroke: var(--purple); stroke-linecap: round;
+  stroke-dasharray: 471; stroke-dashoffset: 471;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.16,1,0.3,1);
+}
+.snum {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.sbig {
+  font-size: 48px; font-weight: 800; line-height: 1;
+  color: var(--purple);
+}
+.sof { font-size: 12px; color: var(--dimmer); font-weight: 400; }
+.stier { font-size: 18px; font-weight: 700; color: var(--navy); }
+
+/* Stats */
+.statsrow {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 12px; margin-bottom: 12px;
+}
+.stat {
+  background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 16px; padding: 18px 12px; text-align: center;
+}
+.statval { font-size: 18px; font-weight: 700; color: var(--purple); }
+.statlbl { font-size: 11px; color: var(--dimmer); margin-top: 5px; font-weight: 400; }
+
+/* Grid cards */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card {
+  background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 16px; padding: 20px 18px;
+}
+.card.full { grid-column: 1 / -1; }
+.clabel {
+  font-size: 11px; color: var(--dimmer); font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-size: 12px; font-weight: 500; border-radius: 100px; padding: 5px 14px;
+}
+.tag.s { background: var(--purple-lt); color: var(--purple); }
+.tag.g { background: #f0fdf4; color: #16a34a; }
+
+/* Compare */
+.cmppct { font-size: 36px; font-weight: 800; color: var(--purple); line-height: 1; margin-bottom: 6px; }
+.cmpsub { font-size: 13px; color: var(--dim); margin-bottom: 16px; line-height: 1.6; }
+.barbg { background: var(--line2); border-radius: 3px; height: 4px; overflow: hidden; }
+.barfill { height: 100%; background: var(--purple); border-radius: 3px; transition: width 2.2s ease; width: 0%; }
+
+/* Programs */
+.proglist { display: flex; flex-direction: column; }
+.progitem {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.progitem:last-child { border-bottom: none; padding-bottom: 0; }
+.progleft { display: flex; align-items: center; gap: 12px; }
+.progico { font-size: 18px; }
+.progname { font-size: 14px; font-weight: 600; color: var(--navy); }
+.progsub { font-size: 11px; color: var(--dimmer); margin-top: 2px; }
+.progpill {
+  font-size: 11px; font-weight: 600; color: var(--purple);
+  background: var(--purple-lt); border-radius: 100px;
+  padding: 4px 12px; white-space: nowrap;
+}
+
+/* CTAs */
+.resctas { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.btnprim {
+  flex: 1; min-width: 180px;
+  background: var(--purple); color: #fff; font-weight: 700; font-size: 16px;
+  padding: 15px 24px; border-radius: 100px; border: none; cursor: pointer;
+  font-family: 'Tajawal', sans-serif; text-align: center;
+  transition: opacity 0.18s; box-shadow: 0 6px 20px rgba(139,92,246,0.25);
+}
+.btnprim:hover { opacity: 0.86; }
+.btnghost {
+  flex: 1; min-width: 140px;
+  background: transparent; border: 1.5px solid var(--line2);
+  color: var(--navy); font-size: 15px; font-weight: 600;
+  padding: 15px 24px; border-radius: 100px; cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: border-color 0.18s, color 0.18s;
+}
+.btnghost:hover { border-color: var(--purple); color: var(--purple); }
+
+/* ════════════════════════
+   SCREEN 5 — SHARE
+════════════════════════ */
+#s5 { padding: 100px 24px 60px; text-align: center; }
+.sharewrap { width: 100%; max-width: 400px; margin: 0 auto; }
+.shareh { font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.sharep { font-size: 14px; color: var(--dim); margin-bottom: 28px; }
+
+.nameinp {
+  width: 100%; background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 100px; padding: 13px 22px; color: var(--navy);
+  font-size: 15px; font-family: 'Tajawal', sans-serif; font-weight: 500;
+  outline: none; margin-bottom: 20px; text-align: center;
+  transition: border-color 0.18s;
+}
+.nameinp:focus { border-color: var(--purple); }
+.nameinp::placeholder { color: var(--dimmer); }
+
+/* Share card — image 2 style */
+.sharecard {
+  background: var(--white); border: 1.5px solid var(--line2);
+  border-radius: 22px; padding: 36px 28px; margin-bottom: 20px;
+  position: relative; overflow: hidden; text-align: right;
+}
+.sharecard::after {
+  content: ''; position: absolute; bottom: -50px; left: -50px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.scbrand { font-size: 10px; color: var(--dimmer); letter-spacing: 1px; font-weight: 500; margin-bottom: 24px; text-align: right; }
+.scname { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.scscore { font-size: 72px; font-weight: 800; line-height: 1; color: var(--purple); }
+.scof { font-size: 12px; color: var(--dimmer); margin-top: 4px; }
+.sctier {
+  display: inline-block; margin-top: 16px;
+  background: var(--purple-lt); color: var(--purple);
+  border-radius: 100px; padding: 5px 16px;
+  font-size: 13px; font-weight: 600;
+}
+.sctags { font-size: 11px; color: var(--dimmer); margin-top: 14px; letter-spacing: 0.3px; }
+
+.sharebtns { display: flex; flex-direction: column; gap: 10px; }
+.sbtn {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 13px; border-radius: 100px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 700; font-family: 'Tajawal', sans-serif;
+  transition: opacity 0.18s;
+}
+.sbtn:hover { opacity: 0.85; }
+.sli { background: #0A66C2; color: #fff; }
+.sx  { background: var(--navy); color: #fff; }
+.swa { background: #25D366; color: #fff; }
+
+.btnback2 {
+  width: 100%; margin-top: 12px; background: transparent;
+  border: 1.5px solid var(--line2); color: var(--dim);
+  font-size: 14px; font-weight: 500; padding: 13px;
+  border-radius: 100px; cursor: pointer; font-family: 'Tajawal', sans-serif;
+  transition: border-color 0.18s, color 0.18s;
+}
+.btnback2:hover { border-color: var(--purple); color: var(--purple); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:580px){
+  .hdr { padding: 16px 20px; }
+  .hdr-pill { display: none; }
+  .opts { grid-template-columns: 1fr; }
+  .opts.c3 { grid-template-columns: repeat(2,1fr); }
+  .grid2, .statsrow { grid-template-columns: 1fr; }
+  .statsrow { grid-template-columns: 1fr 1fr; }
+  .statsrow .stat:last-child { grid-column: 1/-1; }
+  .resctas { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Geometric line texture — exact feel of image 3 -->
+<div class="geo">
+  <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- main crossing lines like image 3 -->
+    <line x1="0"   y1="320" x2="560" y2="900" stroke="rgba(139,92,246,0.07)" stroke-width="1.2"/>
+    <line x1="900" y1="200" x2="280" y2="900" stroke="rgba(139,92,246,0.06)" stroke-width="1.2"/>
+    <line x1="160" y1="0"   x2="760" y2="700" stroke="rgba(139,92,246,0.05)" stroke-width="1"/>
+    <line x1="0"   y1="600" x2="900" y2="260" stroke="rgba(139,92,246,0.05)" stroke-width="1"/>
+    <line x1="420" y1="0"   x2="80"  y2="900" stroke="rgba(139,92,246,0.04)" stroke-width="1"/>
+    <!-- soft rounded rect shapes like in image 3 -->
+    <rect x="-100" y="120" width="340" height="300" rx="50"
+          stroke="rgba(139,92,246,0.07)" stroke-width="1"
+          transform="rotate(-18 70 270)"/>
+    <rect x="580"  y="380" width="380" height="340" rx="60"
+          stroke="rgba(139,92,246,0.06)" stroke-width="1"
+          transform="rotate(14 770 550)"/>
+  </svg>
+</div>
+
+<!-- Header -->
+<div class="hdr">
+  <div class="logo">C<span class="logo-o">O</span>URSINITY</div>
+  <div class="hdr-pill"><span class="hdr-dot"></span>الأولى في تقنيات التدريب والتطوير</div>
+</div>
+<div id="progressBar"><div id="progressFill"></div></div>
+
+<!-- ══════════════ SCREEN 1 ══════════════ -->
+<div class="screen on" id="s1">
+  <div class="l-inner" style="padding:0 24px;">
+    <div class="l-badge">✦ Vision 2030 Workforce Initiative</div>
+    <h1 class="l-h1">
+      هل أنت جاهز للفرص القادمة<br>
+      في <span class="pur">سوق العمل السعودي؟</span>
+    </h1>
+    <p class="l-sub">أجب على مجموعة قصيرة من الأسئلة واكتشف مستوى جاهزيتك المهنية — خلال دقيقتين فقط.</p>
+    <div class="l-pills">
+      <div class="l-pill"><span class="l-pill-ck">✓</span>مجاني تمامًا</div>
+      <div class="l-pill"><span class="l-pill-ck">✓</span>دقيقتان فقط</div>
+      <div class="l-pill"><span class="l-pill-ck">✓</span>توصيات مخصصة</div>
+      <div class="l-pill"><span class="l-pill-ck">✓</span>برامج معتمدة حكوميًا</div>
+    </div>
+    <button class="l-cta" onclick="begin()">ابدأ التقييم ←</button>
+    <div class="l-trust">
+      <span class="l-trust-i">🏛 حكومي معتمد</span>
+      <span class="l-trust-i">🔒 بياناتك آمنة</span>
+      <span class="l-trust-i">👥 +50,000 مقيّم</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SCREEN 2 ══════════════ -->
+<div class="screen" id="s2">
+  <div class="qwrap">
+    <div class="qdots" id="qdots"></div>
+
+    <!-- Q1 -->
+    <div class="qslide on" id="q1">
+      <div class="qmeta">01 / 10</div>
+      <div class="qtitle">ما القطاع الذي تعمل فيه؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q1')">🏥 الرعاية الصحية</div>
+        <div class="opt" onclick="pick(this,'q1')">✈️ السياحة</div>
+        <div class="opt" onclick="pick(this,'q1')">🏭 التصنيع</div>
+        <div class="opt" onclick="pick(this,'q1')">💼 المال والأعمال</div>
+        <div class="opt" onclick="pick(this,'q1')">🛍️ التجزئة</div>
+        <div class="opt" onclick="pick(this,'q1')">🚚 اللوجستيات</div>
+        <div class="opt" onclick="pick(this,'q1')">⚡ الطاقة</div>
+        <div class="opt" onclick="pick(this,'q1')">💻 التقنية</div>
+      </div>
+      <div class="qnav"><div></div><button class="btn-nx" id="n1" onclick="go(1)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qslide" id="q2">
+      <div class="qmeta">02 / 10</div>
+      <div class="qtitle">كم عدد سنوات خبرتك المهنية؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q2')" data-v="1">0 – 2 سنة</div>
+        <div class="opt" onclick="pick(this,'q2')" data-v="2">3 – 5 سنوات</div>
+        <div class="opt" onclick="pick(this,'q2')" data-v="3">6 – 10 سنوات</div>
+        <div class="opt" onclick="pick(this,'q2')" data-v="4">أكثر من 10</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(2)">→ السابق</button><button class="btn-nx" id="n2" onclick="go(2)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qslide" id="q3">
+      <div class="qmeta">03 / 10</div>
+      <div class="qtitle">ما مستواك الوظيفي الحالي؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q3')" data-v="1">مبتدئ</div>
+        <div class="opt" onclick="pick(this,'q3')" data-v="2">متوسط</div>
+        <div class="opt" onclick="pick(this,'q3')" data-v="3">متقدم</div>
+        <div class="opt" onclick="pick(this,'q3')" data-v="4">مدير</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(3)">→ السابق</button><button class="btn-nx" id="n3" onclick="go(3)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qslide" id="q4">
+      <div class="qmeta">04 / 10</div>
+      <div class="qtitle">ما مدى استخدامك للتقنيات الرقمية والذكاء الاصطناعي؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q4')" data-v="1">لا أستخدمها</div>
+        <div class="opt" onclick="pick(this,'q4')" data-v="2">أحيانًا</div>
+        <div class="opt" onclick="pick(this,'q4')" data-v="3">بشكل متكرر</div>
+        <div class="opt" onclick="pick(this,'q4')" data-v="4">يوميًا</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(4)">→ السابق</button><button class="btn-nx" id="n4" onclick="go(4)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qslide" id="q5">
+      <div class="qmeta">05 / 10</div>
+      <div class="qtitle">كم مرة تطور مهاراتك في السنة؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q5')" data-v="1">لا أفعل ذلك</div>
+        <div class="opt" onclick="pick(this,'q5')" data-v="2">مرة أو مرتين</div>
+        <div class="opt" onclick="pick(this,'q5')" data-v="3">3 – 5 مرات</div>
+        <div class="opt" onclick="pick(this,'q5')" data-v="4">باستمرار</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(5)">→ السابق</button><button class="btn-nx" id="n5" onclick="go(5)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="qslide" id="q6">
+      <div class="qmeta">06 / 10</div>
+      <div class="qtitle">ما هدفك المهني الأساسي؟</div>
+      <div class="opts">
+        <div class="opt" onclick="pick(this,'q6')" data-v="3">الترقي الوظيفي</div>
+        <div class="opt" onclick="pick(this,'q6')" data-v="4">القيادة</div>
+        <div class="opt" onclick="pick(this,'q6')" data-v="3">تغيير المسار</div>
+        <div class="opt" onclick="pick(this,'q6')" data-v="2">راتب أعلى</div>
+        <div class="opt" onclick="pick(this,'q6')" data-v="4">نمو المهارات</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(6)">→ السابق</button><button class="btn-nx" id="n6" onclick="go(6)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q7 sliders -->
+    <div class="qslide" id="q7">
+      <div class="qmeta">07 / 10</div>
+      <div class="qtitle">قيّم مستواك في المهارات التالية</div>
+      <div class="sliders">
+        <div class="slrow">
+          <div class="sllabel"><span>التواصل</span><span class="slval" id="v1">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="document.getElementById('v1').textContent=this.value">
+        </div>
+        <div class="slrow">
+          <div class="sllabel"><span>القيادة</span><span class="slval" id="v2">3</span></div>
+          <input type="range" min="1" max="5" value="3" id="sl_lead" oninput="document.getElementById('v2').textContent=this.value">
+        </div>
+        <div class="slrow">
+          <div class="sllabel"><span>المهارات الرقمية</span><span class="slval" id="v3">3</span></div>
+          <input type="range" min="1" max="5" value="3" id="sl_dig" oninput="document.getElementById('v3').textContent=this.value">
+        </div>
+        <div class="slrow">
+          <div class="sllabel"><span>حل المشكلات</span><span class="slval" id="v4">3</span></div>
+          <input type="range" min="1" max="5" value="3" oninput="document.getElementById('v4').textContent=this.value">
+        </div>
+        <div class="slrow">
+          <div class="sllabel"><span>جاهزية الذكاء الاصطناعي</span><span class="slval" id="v5">3</span></div>
+          <input type="range" min="1" max="5" value="3" id="sl_ai" oninput="document.getElementById('v5').textContent=this.value">
+        </div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(7)">→ السابق</button><button class="btn-nx" onclick="go(7)">التالي ←</button></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="qslide" id="q8">
+      <div class="qmeta">08 / 10</div>
+      <div class="qtitle">ما أكبر عائق أمام تطورك المهني؟</div>
+      <div class="opts c1">
+        <div class="opt" onclick="pick(this,'q8')">الوقت</div>
+        <div class="opt" onclick="pick(this,'q8')">التكلفة</div>
+        <div class="opt" onclick="pick(this,'q8')">غياب التوجيه</div>
+        <div class="opt" onclick="pick(this,'q8')">لا توجد خطة واضحة</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(8)">→ السابق</button><button class="btn-nx" id="n8" onclick="go(8)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="qslide" id="q9">
+      <div class="qmeta">09 / 10</div>
+      <div class="qtitle">كيف تفضل التعلم؟</div>
+      <div class="opts c3">
+        <div class="opt" onclick="pick(this,'q9')">في وقتك الخاص</div>
+        <div class="opt" onclick="pick(this,'q9')">مباشر مع مدرب</div>
+        <div class="opt" onclick="pick(this,'q9')">هجين</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(9)">→ السابق</button><button class="btn-nx" id="n9" onclick="go(9)" disabled>التالي ←</button></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="qslide" id="q10">
+      <div class="qmeta">10 / 10</div>
+      <div class="qtitle">كم ساعة أسبوعيًا تستطيع تخصيصها للتعلم؟</div>
+      <div class="opts c3">
+        <div class="opt" onclick="pick(this,'q10')" data-v="1">1 – 2 ساعة</div>
+        <div class="opt" onclick="pick(this,'q10')" data-v="2">3 – 5 ساعات</div>
+        <div class="opt" onclick="pick(this,'q10')" data-v="3">+5 ساعات</div>
+      </div>
+      <div class="qnav"><button class="btn-bk" onclick="back(10)">→ السابق</button><button class="btn-nx" id="n10" onclick="calc()" disabled>احسب نتيجتي ✦</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SCREEN 3 ══════════════ -->
+<div class="screen" id="s3">
+  <div class="calcwrap">
+    <div class="calcring"></div>
+    <div class="calch">جاري تحليل بياناتك</div>
+    <div class="calcp">نحسب درجتك بناءً على خمسة محاور رئيسية</div>
+    <ul class="calclist">
+      <li class="cstep" id="c1"><div class="cdot"></div>تحليل الخبرة والمستوى</li>
+      <li class="cstep" id="c2"><div class="cdot"></div>قياس الجاهزية الرقمية</li>
+      <li class="cstep" id="c3"><div class="cdot"></div>تقييم عادات التعلم</li>
+      <li class="cstep" id="c4"><div class="cdot"></div>تحليل القدرات القيادية</li>
+      <li class="cstep" id="c5"><div class="cdot"></div>مقارنة بمعايير القطاع</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════ SCREEN 4 ══════════════ -->
+<div class="screen" id="s4">
+  <div class="reswrap">
+
+    <div class="scorehero">
+      <div class="seyebrow">SAUDI CAREER READINESS SCORE™</div>
+      <div class="sring-wrap">
+        <svg width="168" height="168" viewBox="0 0 168 168">
+          <circle class="rtrack" cx="84" cy="84" r="75" fill="none" stroke-width="7"/>
+          <circle class="rfill"  cx="84" cy="84" r="75" fill="none" stroke-width="7" id="rfill"/>
+        </svg>
+        <div class="snum">
+          <div class="sbig" id="sbig">0</div>
+          <div class="sof">/ 100</div>
+        </div>
+      </div>
+      <div class="stier" id="stier">—</div>
+    </div>
+
+    <div class="statsrow">
+      <div class="stat"><div class="statval" id="st1">—</div><div class="statlbl">الخبرة</div></div>
+      <div class="stat"><div class="statval" id="st2">—</div><div class="statlbl">الجاهزية الرقمية</div></div>
+      <div class="stat"><div class="statval" id="st3">—</div><div class="statlbl">التعلم المستمر</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="clabel">نقاط القوة</div>
+        <div class="tags" id="stags"></div>
+      </div>
+      <div class="card">
+        <div class="clabel">مجالات التطوير</div>
+        <div class="tags" id="gtags"></div>
+      </div>
+      <div class="card full">
+        <div class="clabel">مقارنة بزملائك في القطاع</div>
+        <div class="cmppct" id="cmppct">0%</div>
+        <div class="cmpsub">من العاملين في نفس القطاع أقل منك في الجاهزية المهنية</div>
+        <div class="barbg"><div class="barfill" id="barfill"></div></div>
+      </div>
+      <div class="card full">
+        <div class="clabel">البرامج الموصى بها</div>
+        <div class="proglist" id="proglist"></div>
+      </div>
+    </div>
+
+    <div class="resctas">
+      <button class="btnprim" onclick="show('s5')">شارك نتيجتك</button>
+      <button class="btnghost" onclick="retake()">إعادة التقييم</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SCREEN 5 ══════════════ -->
+<div class="screen" id="s5">
+  <div class="sharewrap">
+    <div class="shareh">شارك نتيجتك</div>
+    <div class="sharep">أضف اسمك لإنشاء بطاقتك الشخصية</div>
+    <input class="nameinp" type="text" id="nameinp" placeholder="اسمك هنا..." oninput="updateCard()">
+    <div class="sharecard">
+      <div class="scbrand">COURSINITY × VISION 2030</div>
+      <div class="scname" id="scname">مستخدم Coursinity</div>
+      <div class="scscore" id="scscore">0</div>
+      <div class="scof">Saudi Career Readiness Score</div>
+      <div class="sctier" id="sctier">—</div>
+      <div class="sctags">#جاهز_لسوق_العمل_السعودي · #Vision2030 · #Coursinity</div>
+    </div>
+    <div class="sharebtns">
+      <button class="sbtn sli" onclick="sLI()">🔗 Share on LinkedIn</button>
+      <button class="sbtn sx"  onclick="sX()">𝕏 Share on X</button>
+      <button class="sbtn swa" onclick="sWA()">📱 Share on WhatsApp</button>
+    </div>
+    <button class="btnback2" onclick="show('s4')">← العودة للنتائج</button>
+  </div>
+</div>
+
+<script>
+const A={};let score=0;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+
+function begin(){show('s2');document.getElementById('progressBar').classList.add('on');buildDots();uprog(1);}
+
+function buildDots(){const w=document.getElementById('qdots');w.innerHTML='';for(let i=1;i<=10;i++){const d=document.createElement('div');d.className='qdot'+(i===1?' cur':'');d.id='d'+i;w.appendChild(d);}}
+
+function uprog(q){document.getElementById('progressFill').style.width=((q-1)/10*100)+'%';for(let i=1;i<=10;i++){const d=document.getElementById('d'+i);if(!d)continue;d.className='qdot'+(i<q?' done':(i===q?' cur':''));}}
+
+function pick(el,qid){el.closest('.opts').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');A[qid]={text:el.textContent.trim(),v:parseInt(el.dataset.v||2)};const nb=document.getElementById('n'+qid.replace('q',''));if(nb)nb.disabled=false;}
+
+function go(n){if(n<10){document.getElementById('q'+n).classList.remove('on');document.getElementById('q'+(n+1)).classList.add('on');uprog(n+1);}}
+function back(n){document.getElementById('q'+n).classList.remove('on');document.getElementById('q'+(n-1)).classList.add('on');uprog(n-1);}
+
+function calc(){
+  show('s3');document.getElementById('progressFill').style.width='100%';
+  ['c1','c2','c3','c4','c5'].forEach((id,i)=>setTimeout(()=>document.getElementById(id).classList.add('ok'),500+600*i));
+  const lead=+document.getElementById('sl_lead').value;
+  const dig=+document.getElementById('sl_dig').value;
+  const ai=+document.getElementById('sl_ai').value;
+  const exp=((A.q2?.v||2)/4)*100;
+  const digi=(((A.q4?.v||2)/4)*.5+(dig/5)*.3+(ai/5)*.2)*100;
+  const lrn=((A.q5?.v||2)/4)*100;
+  const ldr=(lead/5)*100;
+  const goal=((A.q6?.v||2)/4)*100;
+  score=Math.round(exp*.2+digi*.2+lrn*.2+ldr*.2+goal*.2);
+  score=Math.max(20,Math.min(97,score));
+  setTimeout(()=>{buildRes();show('s4');animS();},3600);
+}
+
+function tier(s){
+  if(s<40)return{ar:'مستكشف المسار'};
+  if(s<70)return{ar:'بانٍ للمسار'};
+  if(s<85)return{ar:'مسرّع المسار'};
+  return{ar:'قائد المستقبل'};
+}
+const lvl=v=>v>=4?'عالٍ':v===3?'متوسط':'منخفض';
+
+function buildRes(){
+  const t=tier(score);
+  document.getElementById('stier').textContent=t.ar;
+  const lead=+document.getElementById('sl_lead').value;
+  const dig=+document.getElementById('sl_dig').value;
+  const ai=+document.getElementById('sl_ai').value;
+  document.getElementById('st1').textContent=lvl(A.q2?.v||2);
+  document.getElementById('st2').textContent=lvl(+(A.q4?.v||2));
+  document.getElementById('st3').textContent=lvl(A.q5?.v||2);
+  const str=[],gap=[];
+  if(dig>=4)str.push('المهارات الرقمية');else gap.push('المهارات الرقمية');
+  if(ai>=4)str.push('الذكاء الاصطناعي');else gap.push('الذكاء الاصطناعي');
+  if(lead>=4)str.push('القيادة');else gap.push('القيادة');
+  if((A.q5?.v||1)>=3)str.push('التعلم المستمر');else gap.push('التعلم المستمر');
+  if((A.q4?.v||1)>=3)str.push('التحول الرقمي');else gap.push('التحول الرقمي');
+  document.getElementById('stags').innerHTML=str.slice(0,3).map(s=>`<div class="tag s">${s}</div>`).join('');
+  document.getElementById('gtags').innerHTML=gap.slice(0,3).map(g=>`<div class="tag g">${g}</div>`).join('');
+  const cmp=Math.min(94,Math.round(score*.82+Math.random()*10));
+  document.getElementById('cmppct').textContent=cmp+'%';
+  setTimeout(()=>document.getElementById('barfill').style.width=cmp+'%',400);
+  const progs=[
+    {i:'🤖',n:'أساسيات الذكاء الاصطناعي في العمل',s:'AI Essentials for Professionals'},
+    {i:'👑',n:'مسار القيادة الحديثة',s:'Modern Leadership Track'},
+    {i:'💻',n:'الإنتاجية الرقمية',s:'Digital Productivity'},
+  ];
+  document.getElementById('proglist').innerHTML=progs.map(p=>`
+    <div class="progitem">
+      <div class="progleft"><div class="progico">${p.i}</div><div><div class="progname">${p.n}</div><div class="progsub">${p.s}</div></div></div>
+      <div class="progpill">مجاني</div>
+    </div>`).join('');
+  document.getElementById('scscore').textContent=score;
+  document.getElementById('sctier').textContent=t.ar;
+}
+
+function animS(){
+  const el=document.getElementById('sbig'),ring=document.getElementById('rfill');
+  const circ=471;let cur=0;const dur=2000,t0=performance.now();
+  (function step(ts){
+    const p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
+    cur=Math.round(e*score);el.textContent=cur;
+    ring.style.strokeDashoffset=circ-(circ*cur/100);
+    if(p<1)requestAnimationFrame(step);
+  })(performance.now());
+  setTimeout(()=>document.getElementById('barfill').style.width=document.getElementById('cmppct').textContent,600);
+}
+
+function updateCard(){document.getElementById('scname').textContent=document.getElementById('nameinp').value||'مستخدم Coursinity';}
+function sLI(){window.open(`https://www.linkedin.com/sharing/share-offsite/?url=https://coursinity.com&summary=${encodeURIComponent('حصلت على '+score+'/100 في اختبار جاهزيتي لسوق العمل السعودي من Coursinity 🚀 #Vision2030')}`,'_blank');}
+function sX(){window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent('حصلت على '+score+'/100 في اختبار جاهزيتي لسوق العمل السعودي 🇸🇦 #Vision2030 #Coursinity')}`,'_blank');}
+function sWA(){window.open(`https://wa.me/?text=${encodeURIComponent('حصلت على '+score+'/100 في اختبار جاهزيتي لسوق العمل السعودي من Coursinity!\nhttps://coursinity.com')}`,'_blank');}
+
+function retake(){
+  Object.keys(A).forEach(k=>delete A[k]);score=0;
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  document.querySelectorAll('.btn-nx[id]').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.qslide').forEach(s=>s.classList.remove('on'));
+  document.getElementById('q1').classList.add('on');
+  document.getElementById('progressFill').style.width='0%';
+  show('s2');buildDots();uprog(1);
+}
+</script>
+</body>
+</html>
